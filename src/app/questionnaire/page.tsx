@@ -400,8 +400,72 @@ function Navbar() {
 // MAIN PAGE
 // ─────────────────────────────────────────────────────────────────────────────
 
+const trustPoints = [
+  { icon: '✓', text: '100% free — no account required' },
+  { icon: '✓', text: 'Takes about 2 minutes' },
+  { icon: '✓', text: 'AI-personalised macro targets' },
+  { icon: '✓', text: 'Covers 7 diets: keto, IF, Mediterranean & more' },
+]
+
+function QuestionnaireIntro({ onStart }: { onStart: () => void }) {
+  return (
+    <div className="min-h-screen bg-[#F2FAE6] flex flex-col">
+      <Navbar />
+      <main className="flex-1 flex flex-col items-center justify-center px-4 py-16">
+        <div className="w-full max-w-xl text-center">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 bg-[#5DB82A]/10 text-[#5DB82A] text-xs font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5DB82A] animate-pulse" />
+            Free AI Nutrition Assessment
+          </div>
+
+          {/* H1 — primary SEO heading */}
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1A1A1A] leading-tight mb-4">
+            Discover Your Perfect<br />
+            <span className="text-[#5DB82A]">Nutrition Plan — Free</span>
+          </h1>
+
+          <p className="text-[#555555] text-lg leading-relaxed mb-8 max-w-lg mx-auto">
+            Answer 11 quick questions and receive a personalised diet plan with
+            custom daily calorie targets, macro splits, and food recommendations
+            — calculated by AI and backed by nutrition science.
+          </p>
+
+          {/* Trust points */}
+          <ul className="inline-flex flex-col gap-2 text-left mb-10" aria-label="What you get">
+            {trustPoints.map((p) => (
+              <li key={p.text} className="flex items-center gap-3 text-sm text-[#333]">
+                <span className="w-5 h-5 rounded-full bg-[#5DB82A] text-white text-xs flex items-center justify-center font-bold flex-shrink-0">
+                  {p.icon}
+                </span>
+                {p.text}
+              </li>
+            ))}
+          </ul>
+
+          {/* CTA */}
+          <button
+            onClick={onStart}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#5DB82A] text-white px-10 py-4 rounded-2xl font-bold text-base hover:bg-[#4da322] transition shadow-lg shadow-[#5DB82A]/25"
+          >
+            Start My Free Assessment
+            <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
+              <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
+            </svg>
+          </button>
+
+          <p className="text-xs text-[#AAAAAA] mt-4">
+            Supports keto · intermittent fasting · Mediterranean · high-protein · plant-based · anti-inflammatory · carnivore
+          </p>
+        </div>
+      </main>
+    </div>
+  )
+}
+
 export default function QuestionnairePage() {
   const router = useRouter()
+  const [started, setStarted] = useState(false)
   const [history, setHistory] = useState<string[]>(['diet_choice'])
   const [answers, setAnswers] = useState<Answers>({})
   const [pendingAnswer, setPendingAnswer] = useState<string | string[]>('')
@@ -474,6 +538,8 @@ export default function QuestionnairePage() {
       )
     }
   }
+
+  if (!started) return <QuestionnaireIntro onStart={() => setStarted(true)} />
 
   if (!question) return null
 

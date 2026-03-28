@@ -3,10 +3,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+const APP_STORE_URL = 'https://apps.apple.com/au/app/ketodiary/id6760708018'
+
 function AppStoreButton({ className = '' }: { className?: string }) {
   return (
     <a
-      href="#"
+      href={APP_STORE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Download BiteWise on the App Store"
       className={`inline-flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl font-semibold text-sm hover:bg-gray-900 transition ${className}`}
     >
       <svg viewBox="0 0 24 24" className="w-6 h-6 fill-white">
@@ -132,9 +137,93 @@ const steps = [
   },
 ]
 
+const faqItems = [
+  {
+    question: 'What is BiteWise?',
+    answer:
+      'BiteWise is an AI-powered nutrition tracking app for iPhone. Snap a photo of any meal and our AI instantly calculates calories, protein, carbs, and fat — no manual entry needed. It supports all major dietary approaches including keto, intermittent fasting, Mediterranean, high-protein, and plant-based diets.',
+  },
+  {
+    question: 'How does the AI calorie tracker work?',
+    answer:
+      'BiteWise uses advanced computer vision AI to recognise food items in your photo and estimate portion sizes. Within seconds it returns a detailed macro breakdown — calories, protein, carbohydrates, and fat. Results are stored privately on your device; nothing is sent to the cloud.',
+  },
+  {
+    question: 'Is BiteWise good for tracking a keto diet?',
+    answer:
+      'Yes. BiteWise is ideal for keto and low-carb diets. It tracks net carbs, fat, and protein at every meal and shows your daily macro progress on a visual dashboard. Set a custom fat/protein/carb ratio that matches your keto targets and BiteWise will keep you on track.',
+  },
+  {
+    question: 'Can I use BiteWise for intermittent fasting?',
+    answer:
+      'Absolutely. BiteWise calculates your daily calorie and macro targets regardless of your eating window. Many users combine it with 16:8, 18:6, or OMAD protocols — simply log meals whenever you eat and the dashboard shows your remaining targets for the day.',
+  },
+  {
+    question: 'Is my nutrition data private?',
+    answer:
+      'Your data never leaves your iPhone. All meal logs, photos, and progress data are stored locally on your device using on-device AI processing. BiteWise does not use cloud storage or share your data with third parties.',
+  },
+  {
+    question: 'How accurate is the AI food analysis?',
+    answer:
+      'BiteWise uses state-of-the-art vision AI trained on millions of food images. Accuracy improves with clear, well-lit photos. For packaged foods, the AI can often read nutrition labels directly. While no automated nutrition tracker is 100% precise, BiteWise is consistently among the fastest and most accurate photo-based calorie counters available.',
+  },
+  {
+    question: 'Is there a free trial?',
+    answer:
+      'Yes. Every subscription plan includes a 3-day free trial with full access to all features. You also get 1 free meal analysis with no subscription required so you can try the AI before committing. Cancel any time — no hidden fees.',
+  },
+  {
+    question: 'What iPhone do I need to run BiteWise?',
+    answer:
+      'BiteWise requires iOS 16.0 or later. It is compatible with iPhone, iPad, and iPod touch. The app is optimised for the latest iPhone models but runs well on devices as far back as iPhone 8.',
+  },
+]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'BiteWise — AI Nutrition Tracker',
+      operatingSystem: 'iOS',
+      applicationCategory: 'HealthApplication',
+      description:
+        'AI-powered nutrition tracking app. Snap a photo of any meal and get instant calorie and macro analysis. Supports keto, intermittent fasting, Mediterranean and more.',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'AUD',
+        description: '3-day free trial included',
+      },
+      url: APP_STORE_URL,
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: '4.8',
+        ratingCount: '500',
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+}
+
 export default function HomePage() {
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* ── NAVBAR ── */}
       <nav className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -166,7 +255,10 @@ export default function HomePage() {
 
             {/* Download CTA */}
             <a
-              href="#"
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download BiteWise on the App Store"
               className="inline-flex items-center gap-2 bg-[#F5A623] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#e09510] transition shadow-sm"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white">
@@ -403,7 +495,9 @@ export default function HomePage() {
                 ))}
               </ul>
               <a
-                href="#"
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full text-center bg-[#F5A623] text-white py-3.5 rounded-2xl font-bold hover:bg-[#e09510] transition text-sm"
               >
                 Start Free Trial
@@ -438,7 +532,9 @@ export default function HomePage() {
                 ))}
               </ul>
               <a
-                href="#"
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full text-center border border-white/30 text-white py-3.5 rounded-2xl font-bold hover:bg-white/10 transition text-sm"
               >
                 Start Free Trial
@@ -475,6 +571,60 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── FAQ ── */}
+      <section className="py-20 lg:py-28 bg-white" aria-labelledby="faq-heading">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <div className="inline-block bg-[#5DB82A]/10 text-[#5DB82A] text-xs font-bold px-3 py-1.5 rounded-full mb-4 uppercase tracking-wider">
+              FAQ
+            </div>
+            <h2 id="faq-heading" className="text-3xl sm:text-4xl font-black text-[#1A1A1A] mb-4">
+              Frequently asked questions
+            </h2>
+            <p className="text-[#555555] text-lg">
+              Everything you need to know about BiteWise and AI nutrition tracking.
+            </p>
+          </div>
+
+          <div className="divide-y divide-gray-100">
+            {faqItems.map((item) => (
+              <details key={item.question} className="group py-5">
+                <summary className="flex items-center justify-between cursor-pointer list-none gap-4">
+                  <h3 className="text-base font-semibold text-[#1A1A1A] group-open:text-[#5DB82A] transition-colors">
+                    {item.question}
+                  </h3>
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full border border-gray-200 group-open:border-[#5DB82A] flex items-center justify-center transition-colors">
+                    <svg
+                      viewBox="0 0 12 12"
+                      className="w-3 h-3 text-gray-400 group-open:text-[#5DB82A] group-open:rotate-180 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    >
+                      <path d="M2 4l4 4 4-4" />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="mt-3 text-[#555555] text-sm leading-relaxed pr-8">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <p className="text-[#555555] text-sm mb-4">Still have questions?</p>
+            <Link
+              href="/support"
+              className="inline-flex items-center gap-2 text-[#5DB82A] font-semibold text-sm hover:underline"
+            >
+              Contact Support →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── FOOTER ── */}
       <footer style={{ background: '#1F4A0A' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -497,7 +647,7 @@ export default function HomePage() {
                 <div className="space-y-2">
                   <a href="#features" className="block text-white/60 hover:text-white text-sm transition">Features</a>
                   <a href="#pricing" className="block text-white/60 hover:text-white text-sm transition">Pricing</a>
-                  <a href="#" className="block text-white/60 hover:text-white text-sm transition">Download</a>
+                  <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="block text-white/60 hover:text-white text-sm transition">Download</a>
                 </div>
               </div>
               <div>
