@@ -18,6 +18,7 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://getbitewise.web.app'),
   title: {
     default: 'BiteWise — AI Nutrition & Calorie Tracker',
     template: '%s | BiteWise',
