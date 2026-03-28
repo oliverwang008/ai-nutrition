@@ -30,14 +30,12 @@ type Answers = Record<string, string | string[]>
 // QUESTIONS
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Options are ordered by Google search volume / growth trend (2024–2025 data)
-// Sources: Google Trends, Glimpse, KeySearch, U.S. News Best Diets, IFIC surveys
 const Q: Record<string, QuestionDef> = {
   diet_choice: {
     id: 'diet_choice',
     step: 'Dietary Approach',
     title: 'What dietary approach are you interested in?',
-    subtitle: 'Pick one you already have in mind, or choose the last option and we\'ll recommend the right fit based on your goals.',
+    subtitle: "Pick one you already have in mind, or choose the last option and we'll recommend the right fit based on your goals.",
     options: [
       { value: 'intermittent_fasting', label: 'Intermittent Fasting', description: '#1 most searched diet globally — time-restricted eating windows' },
       { value: 'high_protein', label: 'High Protein Diet', description: 'Fastest-growing diet intent — prioritise protein for fat loss or muscle' },
@@ -60,7 +58,7 @@ const Q: Record<string, QuestionDef> = {
       { value: 'eighteen_six', label: '18:6', description: 'Fast 18 hrs, eat within 6 hrs — moderate intensity, strong fat-loss results' },
       { value: 'five_two', label: '5:2 Method', description: '5 normal days + 2 low-calorie days (~500 kcal) — flexible weekly rhythm' },
       { value: 'omad', label: 'OMAD (One Meal a Day)', description: 'Maximum fasting window — intense but simple' },
-      { value: 'not_sure_if', label: 'Help me choose', description: "Recommend the best protocol based on my lifestyle and goals" },
+      { value: 'not_sure_if', label: 'Help me choose', description: 'Recommend the best protocol based on my lifestyle and goals' },
     ],
   },
 
@@ -98,12 +96,12 @@ const Q: Record<string, QuestionDef> = {
     id: 'med_goal',
     step: 'Your Goal',
     title: 'What is your primary goal with the Mediterranean diet?',
-    subtitle: 'The most doctor-recommended diet in the world — let\'s tailor it to your specific outcome.',
+    subtitle: "The most doctor-recommended diet in the world — let's tailor it to your specific outcome.",
     options: [
       { value: 'heart_health', label: 'Heart Health & Longevity', description: 'Clinically proven to reduce cardiovascular risk and early mortality' },
       { value: 'weight_management', label: 'Sustainable Weight Loss', description: 'Achieve a healthy weight without deprivation or strict calorie counting' },
       { value: 'anti_inflammatory', label: 'Reduce Inflammation', description: 'Polyphenols, olive oil, and omega-3s work together to lower inflammation' },
-      { value: 'brain_health', label: 'Brain Health & Dementia Prevention', description: 'MIND-aligned eating shown to reduce Alzheimer\'s risk' },
+      { value: 'brain_health', label: 'Brain Health & Dementia Prevention', description: "MIND-aligned eating shown to reduce Alzheimer's risk" },
       { value: 'blood_sugar', label: 'Blood Sugar & Diabetes Management', description: 'Low-glycemic Mediterranean foods regulate glucose effectively' },
       { value: 'gut_microbiome', label: 'Gut Health & Microbiome Diversity', description: 'Fibre-rich plants and fermented foods build a thriving gut microbiome' },
     ],
@@ -117,7 +115,7 @@ const Q: Record<string, QuestionDef> = {
     options: [
       { value: 'pcos_hormones', label: 'PCOS or Hormonal Imbalance', description: 'The #1 reason people search anti-inflammatory diets — insulin & hormone regulation' },
       { value: 'joint_pain', label: 'Joint Pain, Arthritis or Autoimmune', description: 'Reduce systemic inflammation driving chronic pain and flares' },
-      { value: 'gut_health', label: 'Gut Health & Digestive Issues', description: 'Heal leaky gut, IBS, IBD, or Crohn\'s through food' },
+      { value: 'gut_health', label: 'Gut Health & Digestive Issues', description: "Heal leaky gut, IBS, IBD, or Crohn's through food" },
       { value: 'skin_health', label: 'Skin Health (Acne, Eczema, Psoriasis)', description: 'Inflammation-driven skin conditions often respond strongly to diet' },
       { value: 'chronic_disease', label: 'Prevent Chronic Disease & Cancer Risk', description: 'Long-term anti-inflammatory eating is linked to reduced cancer and metabolic disease risk' },
       { value: 'energy_brain', label: 'Fatigue, Brain Fog & Mental Health', description: 'Neuroinflammation is increasingly linked to depression, anxiety, and low energy' },
@@ -171,7 +169,7 @@ const Q: Record<string, QuestionDef> = {
     id: 'lifestyle_habits',
     step: 'Your Habits',
     title: 'Which best describes how you eat right now?',
-    subtitle: "This helps us avoid recommending a diet that clashes with your real-life eating patterns.",
+    subtitle: 'This helps us avoid recommending a diet that clashes with your real-life eating patterns.',
     options: [
       { value: 'high_carb_processed', label: 'Mostly carbs, fast food, or snacks', description: 'Bread, pasta, takeaway, processed snacks — carb-dominant eating' },
       { value: 'balanced_not_working', label: 'Fairly balanced but not getting results', description: 'Eating reasonably well but not seeing the outcomes you want' },
@@ -342,7 +340,7 @@ function getNextId(currentId: string, answers: Answers): string | null {
       if (c === 'anti_inflammatory')    return 'anti_inflammatory_goal'
       if (c === 'carnivore')            return 'carnivore_goal'
       if (c === 'plant_based')          return 'vegan_approach'
-      return 'general_goal' // not_sure
+      return 'general_goal'
     }
     case 'if_protocol':
     case 'high_protein_goal':
@@ -374,18 +372,27 @@ function getTotalSteps(answers: Answers): number {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// LOGO
+// SHARED NAV
 // ─────────────────────────────────────────────────────────────────────────────
 
-function Logo() {
+function Navbar() {
   return (
-    <div className="flex items-center gap-2">
-      <svg viewBox="0 0 24 24" className="w-6 h-6 fill-[#5DB82A]" xmlns="http://www.w3.org/2000/svg">
-        <path d="M17 8C8 10 5.9 16.17 3.82 19.5L5.71 21l1-1.29C7.71 18.45 10 17 13 17c6 0 9-4 9-10-2 0-4 1-5 1z" />
-        <path d="M3.83 19.5C5.08 18.09 7.04 17 10 17" stroke="#5DB82A" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      </svg>
-      <span className="font-display text-lg font-semibold tracking-tight text-[#ede5d3]">BiteWise</span>
-    </div>
+    <nav className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-16">
+          <Link href="/" className="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" className="w-7 h-7 fill-[#5DB82A]" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 8C8 10 5.9 16.17 3.82 19.5L5.71 21l1-1.29C7.71 18.45 10 17 13 17c6 0 9-4 9-10-2 0-4 1-5 1z" />
+              <path d="M3.83 19.5C5.08 18.09 7.04 17 10 17" stroke="#5DB82A" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+            </svg>
+            <span className="text-lg font-bold text-[#1A1A1A]">BiteWise</span>
+          </Link>
+          <span className="text-xs font-semibold text-[#888888] uppercase tracking-widest">
+            Nutrition Assessment
+          </span>
+        </div>
+      </div>
+    </nav>
   )
 }
 
@@ -407,11 +414,7 @@ export default function QuestionnairePage() {
 
   useEffect(() => {
     const saved = answers[currentId]
-    if (saved !== undefined) {
-      setPendingAnswer(saved)
-    } else {
-      setPendingAnswer(isMulti ? [] : '')
-    }
+    setPendingAnswer(saved !== undefined ? saved : isMulti ? [] : '')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentId])
 
@@ -425,10 +428,7 @@ export default function QuestionnairePage() {
 
   const transition = (callback: () => void) => {
     setVisible(false)
-    setTimeout(() => {
-      callback()
-      setVisible(true)
-    }, 260)
+    setTimeout(() => { callback(); setVisible(true) }, 240)
   }
 
   const handleNext = () => {
@@ -455,120 +455,96 @@ export default function QuestionnairePage() {
 
   const handleBack = () => {
     if (history.length <= 1) return
-    transition(() => {
-      setHistory(prev => prev.slice(0, -1))
-    })
+    transition(() => setHistory(prev => prev.slice(0, -1)))
   }
 
-  const handleSingleSelect = (value: string) => {
-    setPendingAnswer(value)
-  }
+  const handleSingleSelect = (value: string) => setPendingAnswer(value)
 
   const handleMultiToggle = (value: string) => {
     const current = pendingAnswer as string[]
     const noneVals = question?.noneValues || []
-
     if (noneVals.includes(value)) {
       setPendingAnswer(current.includes(value) ? [] : [value])
     } else {
       const withoutNone = current.filter(v => !noneVals.includes(v))
-      if (withoutNone.includes(value)) {
-        setPendingAnswer(withoutNone.filter(v => v !== value))
-      } else {
-        setPendingAnswer([...withoutNone, value])
-      }
+      setPendingAnswer(
+        withoutNone.includes(value)
+          ? withoutNone.filter(v => v !== value)
+          : [...withoutNone, value]
+      )
     }
   }
 
   if (!question) return null
 
   const isLastQuestion = getNextId(currentId, { ...answers, [currentId]: pendingAnswer }) === null
-  const numOptions = question.options.length
 
   return (
-    <div className="min-h-screen bg-[#080a06] flex flex-col">
+    <div className="min-h-screen bg-[#F2FAE6] flex flex-col">
+      <Navbar />
 
-      {/* ── Header ────────────────────────────────── */}
-      <header className="sticky top-0 z-40 bg-[#080a06]/90 backdrop-blur-xl border-b border-[#4d7a2a]/12">
-        <div className="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="hover:opacity-70 transition-opacity">
-            <Logo />
-          </Link>
-          <span className="font-body text-[11px] text-[#ede5d3]/25 uppercase tracking-[0.22em]">
-            Nutrition Assessment
-          </span>
-        </div>
-        {/* Progress bar */}
-        <div className="h-px bg-[#4d7a2a]/12">
-          <div
-            className="h-full bg-[#6fa33d] transition-all duration-700 ease-out"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </header>
+      {/* ── Green progress bar ── */}
+      <div className="h-1 bg-gray-100">
+        <div
+          className="h-full bg-[#5DB82A] transition-all duration-700 ease-out"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
 
-      {/* ── Main content ──────────────────────────── */}
-      <main className="flex-1 flex flex-col items-center px-6 pt-10 pb-32">
+      {/* ── Main ── */}
+      <main className="flex-1 flex flex-col items-center px-4 pt-10 pb-36">
         <div className="w-full max-w-2xl">
 
-          {/* Step indicator */}
+          {/* Step badge + dots */}
           <div
             className="mb-8"
             style={{
               opacity: visible ? 1 : 0,
-              transform: visible ? 'translateY(0)' : 'translateY(12px)',
-              transition: 'opacity 260ms ease, transform 260ms ease',
+              transform: visible ? 'translateY(0)' : 'translateY(10px)',
+              transition: 'opacity 240ms ease, transform 240ms ease',
             }}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="font-body text-[11px] uppercase tracking-[0.25em] text-[#6fa33d]/65">
+              <span className="inline-flex items-center gap-1.5 bg-[#5DB82A]/10 text-[#5DB82A] text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#5DB82A]" />
                 {question.step}
               </span>
-              <span className="font-body text-[11px] text-[#ede5d3]/22 tabular-nums">
+              <span className="text-xs text-[#888888] tabular-nums font-medium">
                 {stepNumber} / {totalSteps}
               </span>
             </div>
-            <div className="flex gap-1.5">
+            <div className="flex gap-1">
               {Array.from({ length: totalSteps }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-px flex-1 transition-colors duration-500"
-                  style={{
-                    backgroundColor: i < stepNumber ? '#6fa33d' : 'rgba(77,122,42,0.18)',
-                  }}
+                  className="h-1 flex-1 rounded-full transition-colors duration-500"
+                  style={{ backgroundColor: i < stepNumber ? '#5DB82A' : '#D1E8C0' }}
                 />
               ))}
             </div>
           </div>
 
-          {/* Question title */}
+          {/* Question */}
           <div
             style={{
               opacity: visible ? 1 : 0,
-              transform: visible ? 'translateY(0)' : 'translateY(14px)',
-              transition: 'opacity 260ms ease, transform 260ms ease',
-              transitionDelay: visible ? '30ms' : '0ms',
+              transform: visible ? 'translateY(0)' : 'translateY(12px)',
+              transition: 'opacity 240ms ease 20ms, transform 240ms ease 20ms',
             }}
           >
-            <h1 className="font-display text-[1.85rem] md:text-[2.5rem] font-light text-[#ede5d3] leading-[1.18] mb-3">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#1A1A1A] leading-tight mb-2">
               {question.title}
             </h1>
             {question.subtitle && (
-              <p className="font-body text-sm text-[#ede5d3]/42 leading-relaxed mb-8 max-w-lg">
+              <p className="text-sm text-[#555555] leading-relaxed mb-7 max-w-lg">
                 {question.subtitle}
               </p>
             )}
-            {!question.subtitle && <div className="mb-8" />}
+            {!question.subtitle && <div className="mb-7" />}
           </div>
 
-          {/* Options grid */}
-          <div
-            className={`grid gap-2.5 ${
-              numOptions === 2
-                ? 'grid-cols-1 sm:grid-cols-2'
-                : 'grid-cols-1 sm:grid-cols-2'
-            }`}
-          >
+          {/* Options */}
+          <div className="grid gap-2.5 sm:grid-cols-2">
             {question.options.map((option, idx) => {
               const isSelected = isMulti
                 ? (pendingAnswer as string[]).includes(option.value)
@@ -577,55 +553,51 @@ export default function QuestionnairePage() {
               return (
                 <button
                   key={option.value}
-                  onClick={() =>
-                    isMulti
-                      ? handleMultiToggle(option.value)
-                      : handleSingleSelect(option.value)
-                  }
+                  onClick={() => isMulti ? handleMultiToggle(option.value) : handleSingleSelect(option.value)}
                   className={`
-                    relative text-left rounded-2xl border p-4 transition-all duration-200 cursor-pointer group
+                    text-left rounded-2xl border-2 p-4 transition-all duration-150 cursor-pointer group
                     ${isSelected
-                      ? 'border-[#6fa33d] bg-[#4d7a2a]/15'
-                      : 'border-[#4d7a2a]/18 bg-[#111a09] hover:border-[#4d7a2a]/45 hover:bg-[#1c2a11]'
+                      ? 'border-[#5DB82A] bg-[#5DB82A]/8 shadow-sm'
+                      : 'border-transparent bg-white hover:border-[#5DB82A]/30 hover:shadow-sm'
                     }
                   `}
                   style={{
                     opacity: visible ? 1 : 0,
-                    transform: visible ? 'translateY(0)' : 'translateY(8px)',
-                    transition: `opacity 260ms ease ${70 + idx * 28}ms, transform 260ms ease ${70 + idx * 28}ms, border-color 150ms, background-color 150ms`,
+                    transform: visible ? 'translateY(0)' : 'translateY(6px)',
+                    transition: `opacity 240ms ease ${60 + idx * 25}ms, transform 240ms ease ${60 + idx * 25}ms, border-color 150ms, box-shadow 150ms`,
                   }}
                 >
                   <div className="flex items-start gap-3">
-                    {/* Selection indicator */}
+                    {/* Indicator */}
                     <div
                       className={`
-                        mt-0.5 flex-shrink-0 w-[18px] h-[18px] border transition-all duration-150 flex items-center justify-center
+                        mt-0.5 flex-shrink-0 w-5 h-5 border-2 transition-all duration-150 flex items-center justify-center
                         ${isMulti ? 'rounded-md' : 'rounded-full'}
                         ${isSelected
-                          ? 'bg-[#6fa33d] border-[#6fa33d]'
-                          : 'border-[#4d7a2a]/38 bg-transparent group-hover:border-[#4d7a2a]/65'
+                          ? 'bg-[#5DB82A] border-[#5DB82A]'
+                          : 'border-[#CCCCCC] bg-white group-hover:border-[#5DB82A]/60'
                         }
                       `}
                     >
                       {isSelected && (
                         isMulti ? (
-                          <svg className="w-2.5 h-2.5 text-[#080a06]" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 12 12" strokeLinecap="round" strokeLinejoin="round">
+                          <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 12 12" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M2 6l3 3 5-5" />
                           </svg>
                         ) : (
-                          <div className="w-2 h-2 rounded-full bg-[#080a06]" />
+                          <div className="w-2 h-2 rounded-full bg-white" />
                         )
                       )}
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <span className={`font-body text-sm font-medium leading-snug block transition-colors duration-150 ${
-                        isSelected ? 'text-[#ede5d3]' : 'text-[#ede5d3]/75 group-hover:text-[#ede5d3]/90'
+                      <span className={`text-sm font-semibold leading-snug block transition-colors duration-150 ${
+                        isSelected ? 'text-[#1F4A0A]' : 'text-[#1A1A1A] group-hover:text-[#1F4A0A]'
                       }`}>
                         {option.label}
                       </span>
                       {option.description && (
-                        <span className="font-body text-xs text-[#ede5d3]/32 mt-0.5 leading-relaxed block">
+                        <span className="text-xs text-[#888888] mt-0.5 leading-relaxed block">
                           {option.description}
                         </span>
                       )}
@@ -636,14 +608,10 @@ export default function QuestionnairePage() {
             })}
           </div>
 
-          {/* Multi-select hint */}
           {isMulti && (
             <p
-              className="font-body text-xs text-[#ede5d3]/22 mt-4 text-center"
-              style={{
-                opacity: visible ? 1 : 0,
-                transition: 'opacity 260ms ease 200ms',
-              }}
+              className="text-xs text-[#AAAAAA] mt-4 text-center"
+              style={{ opacity: visible ? 1 : 0, transition: 'opacity 240ms ease 180ms' }}
             >
               Select all that apply
             </p>
@@ -651,38 +619,29 @@ export default function QuestionnairePage() {
         </div>
       </main>
 
-      {/* ── Navigation bar ────────────────────────── */}
-      <div
-        className="fixed bottom-0 left-0 right-0 bg-[#080a06]/96 backdrop-blur-xl border-t border-[#4d7a2a]/12"
-        style={{
-          opacity: visible ? 1 : 0,
-          transition: 'opacity 260ms ease',
-        }}
-      >
-        <div className="max-w-2xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      {/* ── Bottom navigation bar ── */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 shadow-lg">
+        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
 
-          {/* Back */}
           <button
             onClick={handleBack}
             disabled={history.length <= 1}
-            className="flex items-center gap-2 font-body text-sm text-[#ede5d3]/38 hover:text-[#ede5d3]/65 transition-colors duration-200 disabled:opacity-0 disabled:pointer-events-none"
+            className="flex items-center gap-2 text-sm font-medium text-[#888888] hover:text-[#555555] transition-colors disabled:opacity-0 disabled:pointer-events-none"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path d="M19 12H5M12 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             Back
           </button>
 
-          {/* Continue / Generate */}
           <button
             onClick={handleNext}
             disabled={!canProceed || submitting}
             className={`
-              flex items-center gap-2.5 font-body text-sm font-semibold rounded-xl px-7 py-3
-              transition-all duration-200
+              flex items-center gap-2 text-sm font-bold rounded-xl px-8 py-3 transition-all duration-200
               ${canProceed && !submitting
-                ? 'bg-[#6fa33d] text-[#080a06] hover:bg-[#8cc152] shadow-lg shadow-[#6fa33d]/20'
-                : 'bg-[#111a09] text-[#ede5d3]/22 border border-[#4d7a2a]/15 cursor-not-allowed'
+                ? 'bg-[#5DB82A] text-white hover:bg-[#4da520] shadow-md shadow-[#5DB82A]/25'
+                : 'bg-gray-100 text-gray-300 cursor-not-allowed'
               }
             `}
           >
@@ -697,14 +656,14 @@ export default function QuestionnairePage() {
             ) : isLastQuestion ? (
               <>
                 Generate My Plan
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </>
             ) : (
               <>
                 Continue
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </>
