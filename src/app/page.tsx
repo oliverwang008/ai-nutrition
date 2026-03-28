@@ -153,6 +153,9 @@ export default function HomePage() {
               <a href="#pricing" className="text-[#555555] hover:text-[#5DB82A] font-medium transition text-sm">
                 Pricing
               </a>
+              <Link href="/questionnaire" className="text-[#555555] hover:text-[#5DB82A] font-medium transition text-sm">
+                Nutrition Plan
+              </Link>
               <Link href="/support" className="text-[#555555] hover:text-[#5DB82A] font-medium transition text-sm">
                 Support
               </Link>

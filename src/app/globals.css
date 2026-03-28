@@ -4,6 +4,17 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
+/* ── Questionnaire / Results dark theme ─────────────────────── */
+.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.delay-400 { animation-delay: 0.4s; opacity: 0; }
+.delay-500 { animation-delay: 0.5s; opacity: 0; }
+
+.glow-green {
+  box-shadow: 0 0 60px rgba(77, 122, 42, 0.15), 0 0 120px rgba(77, 122, 42, 0.07);
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
